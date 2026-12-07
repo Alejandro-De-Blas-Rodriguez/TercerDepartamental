@@ -63,10 +63,20 @@ public class TercerDepartamental {
         System.out.println(opSalir + ". Salir");
     }
     public static void capturarAlumnos(Scanner sc, String[] alumnos) {
-
+        for (int i = 0; i < alumnos.length; i++) {
+            System.out.println("Nombre del alumno " + (i + 1) + ":");
+            alumnos[i] = sc.nextLine();
+        }
+        System.out.println("Alumnos Registrados correctamente");
     }
     public static void capturarCalificaciones(Scanner sc, String[] alumnos, String[] materias, double[][] calificaciones, int col) {
-
+        System.out.println("====================================");
+        System.out.println("Calificaciones de " + materias[col]);
+        System.out.println("====================================");
+        for (int i = 0; i < alumnos.length; i++) {
+            System.out.println("Calificacion de " + alumnos[i] + ":");
+            calificaciones[i][col] = sc.nextDouble();
+        }
     }
     public static void mostrarCalificaciones(String[] alumnos, String[] materias, double[][] calificaciones) {
 
