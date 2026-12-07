@@ -79,13 +79,26 @@ public class TercerDepartamental {
         }
     }
     public static void mostrarCalificaciones(String[] alumnos, String[] materias, double[][] calificaciones) {
-
+        for (int i = 0; i < alumnos.length; i++) {
+            System.out.println("Alumno: " + alumnos[i]);
+            for (int j = 0; j < materias.length; j++) {
+                System.out.println(materias[j] + ": " + calificaciones[i][j]);
+            }
+        }
     }
     public static void calcularPromedios(double[][] calificaciones, double[] promedios) {
-
+        for (int i = 0; i < calificaciones.length; i++) {
+            double suma = 0;
+            for (int j = 0; j < calificaciones[i].length; j++) {
+                suma += calificaciones[i][j];
+            }
+            promedios[i] = suma / calificaciones[i].length;
+        }
     }
     public static void mostrarPromedios(String[] alumnos, double[] promedios) {
-
+        for (int i = 0; i < alumnos.length; i++) {
+            System.out.println(alumnos[i] + ": " + promedios[i]);
+        }
     }
     public static void ordenarBurbuja(String[] alumnos, double[][] calificaciones, double[] promedios) {
 
