@@ -22,8 +22,68 @@ public class TercerDepartamental {
         }
         System.out.println("Configuración realizada correctamente.");
         System.out.println("========================================");
+        int opMostrarCalif = 2 + numMaterias;
+        int opMostrarProm = 3 + numMaterias;
+        int opOrdenar = 4 + numMaterias;
+        int opSalir = 5 + numMaterias;
+        int opcion;
+
+        do {
+            mostrarMenu(materias, opMostrarCalif, opMostrarProm, opOrdenar, opSalir);
+            System.out.println("Selecciona una opcion:");
+            opcion = sc.nextInt();
+            sc.nextLine();
+
+            if (opcion == 1) {
+                capturarAlumnos(sc, alumnos);
+            } else if (opcion >= 2 && opcion < opMostrarCalif) {
+                capturarCalificaciones(sc, alumnos, materias, calificaciones, opcion - 2);
+            } else if (opcion == opMostrarCalif) {
+                mostrarCalificaciones(alumnos, materias, calificaciones);
+            } else if (opcion == opMostrarProm) {
+                calcularPromedios(calificaciones, promedios);
+                mostrarPromedios(alumnos, promedios);
+            } else if (opcion == opOrdenar) {
+                calcularPromedios(calificaciones, promedios);
+                ordenarBurbuja(alumnos, calificaciones, promedios);
+                mostrarOrdenados(alumnos, materias, calificaciones, promedios);
+            }
+        } while (opcion != opSalir);
 
     }
+
+    private static void mostrarMenu(String[] materias, int opMostrarCalif, int opMostrarProm, int opOrdenar, int opSalir) {
+        System.out.println("1. Capturar alumnos");
+        for (int i = 0; i < materias.length; i++) {
+            System.out.println((2 + i) + ". Capturar calificaciones de " + materias[i]);
+        }
+        System.out.println(opMostrarCalif + ". Mostrar calificaciones");
+        System.out.println(opMostrarProm + ". Mostrar promedios por alumno");
+        System.out.println(opOrdenar + ". Ordenar alumnos por promedio");
+        System.out.println(opSalir + ". Salir");
+    }
+    public static void capturarAlumnos(Scanner sc, String[] alumnos) {
+
+    }
+    public static void capturarCalificaciones(Scanner sc, String[] alumnos, String[] materias, double[][] calificaciones, int col) {
+
+    }
+    public static void mostrarCalificaciones(String[] alumnos, String[] materias, double[][] calificaciones) {
+
+    }
+    public static void calcularPromedios(double[][] calificaciones, double[] promedios) {
+
+    }
+    public static void mostrarPromedios(String[] alumnos, double[] promedios) {
+
+    }
+    public static void ordenarBurbuja(String[] alumnos, double[][] calificaciones, double[] promedios) {
+
+    }
+    public static void mostrarOrdenados(String[] alumnos, String[] materias, double[][] calificaciones, double[] promedios) {
+
+    }
+
     public static void presentacion(){
         System.out.println("========================================");
         System.out.println("Tercer Examen Departamental");
